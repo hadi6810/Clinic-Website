@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors - MediCare</title>
+   <link rel="stylesheet" href="./doctor styles.css">
+   
+    <style>
+        /* Doctor Page Specific CSS */
+        .doctor-header {
+            background: linear-gradient(135deg, #00a8cc 0%, #0c7b93 100%);
+            padding: 60px 5% 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .doctor-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 30px auto 0;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 18px 50px 18px 25px;
+            border-radius: 50px;
+            border: none;
+            font-size: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .search-container button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            height: 46px;
+            width: 46px;
+            border-radius: 50%;
+            border: none;
+            background: #0c7b93;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: white;
+            color: #0c7b93;
+        }
+
+        /* Doctor Grid */
+        .doctor-section {
+            padding: 60px 5%;
+        }
+
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .doctor-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .doctor-info {
+            padding: 25px;
+        }
+
+        .doctor-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .doctor-specialty {
+            color: #00a8cc;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            background: rgba(0, 168, 204, 0.1);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .doctor-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .doctor-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+
+        .doctor-card .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .availability {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .available {
+            background: #28a745;
+            color: white;
+        }
+
+        .busy {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <!-- <nav class="navbar">
+        <div class="logo">Medi<span>Care</span>.</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="doctor.html" style="color: #00a8cc;">Doctors</a></li>
+            <li><a href="#contact">Contact</a></li> -->
+        <!-- </ul>
+        <div class="nav-buttons">
+            <button id="login-btn" class="btn btn-outline">Log In</button>
+            <button class="btn btn-primary">Book Appointment</button>
+        </div>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </nav> -->
+
+    <!-- Header -->
+    <header class="doctor-header">
+        <h1>Meet Our Expert Doctors</h1>
+        <p>Find the best specialists for your health needs</p>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search doctor by name or specialty...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="cardiology">Cardiology</button>
+            <button class="filter-btn" data-filter="neurology">Neurology</button>
+            <button class="filter-btn" data-filter="dermatology">Dermatology</button>
+            <button class="filter-btn" data-filter="pediatrics">Pediatrics</button>
+        </div>
+    </header>
+
+    <!-- Doctor Grid -->
+    <section class="doctor-section">
+        <div class="doctor-grid" id="doctorGrid">
+            <!-- Doctor Cards
